@@ -13,7 +13,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[size=custom,width=120,height=72,scale=1.0]{beamerposter}
+\usepackage[orientation=portrait,size=a1,scale=1]{beamerposter}
 \usetheme{gemini}
 \usecolortheme{ups}
 \usepackage{graphicx}
@@ -34,12 +34,12 @@
 % Lengths
 % ====================
 
-% If you have N columns, choose \sepwidth and \colwidth such that
-% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+% For N=2 columns: 3*\sepwidth + 2*\colwidth = \paperwidth
+% 3*0.03 + 2*0.455 = 0.09 + 0.91 = 1.00
 \newlength{\sepwidth}
 \newlength{\colwidth}
-\setlength{\sepwidth}{0.025\paperwidth}
-\setlength{\colwidth}{0.3\paperwidth}
+\setlength{\sepwidth}{0.03\paperwidth}
+\setlength{\colwidth}{0.455\paperwidth}
 
 \newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
 
@@ -68,8 +68,8 @@
 % ====================
 
 % use this to include logos on the left and/or right side of the header:
- \logoright{\includegraphics[height=6cm]{logos/mva.png}}
- \logoleft{\includegraphics[height=6cm]{logos/cs.png}}
+\logoright{\includegraphics[height=3.5cm]{logos/mva.png}}
+\logoleft{\includegraphics[height=3.5cm]{logos/cs.png}}
 
 % ====================
 % Body
@@ -78,19 +78,13 @@
 \begin{document}
 \addtobeamertemplate{headline}{}
 
-%{
-%    \begin{tikzpicture}[remember picture,overlay]
-%      \node [anchor=north west, inner sep=3cm] at ([xshift=0.0cm,yshift=1.0cm]current page.north west)
-%      {\includegraphics[height=5.0cm]{logos/uc-logo-white.eps}}; % also try shield-white.eps
-%      \node [anchor=north east, inner sep=3cm] at ([xshift=0.0cm,yshift=2.5cm]current page.north east)
-%      {\includegraphics[height=8.0cm]{logos/cs-logo-white.png}};
-%    \end{tikzpicture}
-%}
-
 \begin{frame}[t]
 \begin{columns}[t]
 \separatorcolumn
 
+% ====================
+% Column 1
+% ====================
 \begin{column}{\colwidth}
 
   \begin{block}{A block title}
@@ -99,7 +93,7 @@
 
     \begin{figure}
       \centering
-      \begin{tikzpicture}[scale=6]
+      \begin{tikzpicture}[scale=4]
         \draw[step=0.25cm,color=gray] (-1,-1) grid (1,1);
         \draw (1,0) -- (0.2,0.2) -- (0,1) -- (-0.2,0.2) -- (-1,0)
           -- (-0.2,-0.2) -- (0,-1) -- (0.2,-0.2) -- cycle;
@@ -155,12 +149,6 @@
 
   \end{alertblock}
 
-\end{column}
-
-\separatorcolumn
-
-\begin{column}{\colwidth}
-
   \begin{block}{A block containing an enumerated list}
 
     Vivamus congue volutpat elit non semper. Praesent molestie nec erat ac
@@ -183,6 +171,15 @@
     \end{enumerate}
 
   \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% ====================
+% Column 2
+% ====================
+\begin{column}{\colwidth}
 
   \begin{block}{Fusce aliquam magna velit}
 
@@ -246,12 +243,6 @@
     \end{itemize}
 
   \end{block}
-
-\end{column}
-
-\separatorcolumn
-
-\begin{column}{\colwidth}
 
   \begin{exampleblock}{A highlighted block containing some math}
 
